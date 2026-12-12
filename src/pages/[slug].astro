@@ -13,6 +13,7 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props;
 const { Content } = await render(page);
+const seoTitle = page.data.title.endsWith('Voidless Tale Studio') ? page.data.title : `${page.data.title} | Voidless Tale Studio`;
 const pageTemplate = page.data.template ?? 'default';
 const wrapperClass =
   pageTemplate === 'narrow'
@@ -22,7 +23,7 @@ const wrapperClass =
       : 'prose';
 ---
 
-<BaseLayout title={`${page.data.title} | Voidless Tale Studio`} description={page.data.description}>
+<BaseLayout title={seoTitle} description={page.data.description}>
   <section class={`page-section ${wrapperClass}`}>
     <article class="hero__panel page-panel">
       <span class="eyebrow">{page.data.eyebrow ?? page.data.navLabel ?? 'Page'}</span>
