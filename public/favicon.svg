@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 200" role="img" aria-label="VT — Voidless Tale Studio">
+  <defs>
+    <linearGradient id="white" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#dce7ed"/></linearGradient>
+    <linearGradient id="graphite" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#343c43"/><stop offset="1" stop-color="#11181e"/></linearGradient>
+    <path id="v" d="M22 30H77L127 112L177 30H229L145 170H109Z"/>
+    <path id="t" d="M237 30H338L315 68H276L215 170H166L227 68H214Z"/>
+  </defs>
+  <g stroke-linejoin="miter">
+    <use xlink:href="#v" fill="#071219" stroke="#14d9f3" stroke-width="12"/>
+    <use xlink:href="#t" fill="#071219" stroke="#14d9f3" stroke-width="12"/>
+    <use xlink:href="#v" fill="url(#white)" stroke="#071219" stroke-width="5"/>
+    <use xlink:href="#t" fill="url(#graphite)" stroke="#071219" stroke-width="5"/>
+  </g>
+</svg>

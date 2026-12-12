@@ -4,6 +4,13 @@ const settings = await getEntry('settings', 'settings');
 ---
 <footer class="site-footer">
   <div class="shell">
-    <p>{settings?.data.footer_text ?? 'Voidless Tale'}</p>
+    <div class="footer-row">
+      <p>{settings?.data.footer_text ?? 'Voidless Tale Studio'}</p>
+      <nav class="footer-socials" aria-label="Studio social links">
+        <a href="https://www.tiktok.com/@voidlesstalegame" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://voidlesstale.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
+        <a href="/devlog/">Devlog</a>
+      </nav>
+    </div>
   </div>
 </footer>

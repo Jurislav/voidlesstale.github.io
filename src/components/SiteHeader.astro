@@ -2,7 +2,7 @@
 import { getEntry } from 'astro:content';
 
 const settings = await getEntry('settings', 'settings');
-const siteTitle = settings?.data.site_title ?? 'Voidless Tale';
+const siteTitle = settings?.data.site_title ?? 'Voidless Tale Studio';
 const rawLinks = settings?.data.navigation ?? [];
 const navLinks = rawLinks.map((link) => ({
   label: link.label,
@@ -11,10 +11,13 @@ const navLinks = rawLinks.map((link) => ({
 ---
 <header class="site-header">
   <div class="shell nav-wrap">
-    <a class="brand" href="/">{siteTitle}</a>
+    <a class="brand" href="/" aria-label={siteTitle + ' home'}>
+      <img class="brand-mark" src="/favicon.svg" alt="" width="58" height="33" />
+      <span class="brand-name">{siteTitle.replace(/ Studio$/, '')}<span class="brand-studio">STUDIO</span></span>
+    </a>
     <nav class="nav-links" aria-label="Primary">
       {navLinks.map((link) => (
-        <a href={link.href}>{link.label}</a>
+        <a href={link.href} aria-current={Astro.url.pathname === link.href ? "page" : undefined}>{link.label}</a>
       ))}
     </nav>
   </div>
