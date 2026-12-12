@@ -41,7 +41,7 @@ a { text-decoration: none; color: inherit; }
 img { max-width: 100%; display: block; height: auto; }
 
 .shell { width: min(100% - 48px, var(--max-width)); margin: 0 auto; }
-.main-content { padding: 32px 0 56px; flex: 1; align-content: start; display: grid; gap: var(--outer-gap); }
+.main-content { padding: 32px 0 56px; flex: 1; align-content: start; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--outer-gap); }
 .site-header {
   position: sticky;
   top: 0;
@@ -145,8 +145,13 @@ img { max-width: 100%; display: block; height: auto; }
   background: var(--bg);
 }
 .media-fallback { display: grid; place-items: center; color: var(--muted); }
-.prose { max-width: 760px; }
-.centered-prose { margin: 0 auto; }
+.prose { width: 100%; max-width: 760px; min-width: 0; }
+.centered-prose, .page-section.prose { margin-inline: auto; }
+.page-section.prose--narrow { max-width: 760px; }
+.page-section.prose--feature { max-width: var(--max-width); }
+.page-section .page-panel { width: 100%; min-width: 0; }
+.prose img { margin-inline: auto; }
+.prose { overflow-wrap: anywhere; }
 .back-link { color: var(--gold); }
 .site-footer {
   border-top: 1px solid var(--border);
@@ -246,3 +251,8 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
 
 .cookie-preferences { background: transparent; color: var(--accent); border: 0; padding: 0; font: inherit; cursor: pointer; }
 .cookie-preferences:hover { text-decoration: underline; }
+
+/* Keep narrow content panels centered without changing paragraph alignment. */
+@media (max-width: 640px) {
+  .page-section .page-panel { padding: 1rem; }
+}
