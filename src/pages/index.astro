@@ -17,6 +17,32 @@ const panels = home?.data.panels ?? [];
   title={home?.data.seo_title ?? 'Voidless Tale'}
   description={home?.data.description ?? 'Voidless Tale dark fantasy RPG and development updates.'}
 >
+  <section class="panel studio-hero">
+    <img class="studio-logo" src="/favicon.svg" alt="" width="360" height="200" />
+    <h1>Voidless Tale</h1>
+    <div class="studio-word">STUDIO</div>
+    <p class="studio-tagline">Between Heaven and Hell, your choices matter.</p>
+    <p class="studio-intro">Independent game development, creative tools and a passion for building worlds. Discover our projects and follow their development.</p>
+    <div class="cta-row">
+      <CTAButton href="/voidless-tale/">Explore our game</CTAButton>
+      <CTAButton href="/devlog/" variant="ghost">Devlog</CTAButton>
+      <CTAButton href="https://voidlesstale.itch.io/" variant="ghost">itch.io</CTAButton>
+    </div>
+  </section>
+  <section class="project-grid" aria-label="Featured projects">
+    <article class="panel project-card">
+      <span class="project-label">NOW BUILDING</span>
+      <h2>Voidless Tale</h2>
+      <p>A dark fantasy 2D action RPG. Loot monsters or absorb their abilities, forge your own build and explore Heaven and Hell.</p>
+      <CTAButton href="/voidless-tale/" variant="ghost">Explore the game →</CTAButton>
+    </article>
+    <article class="panel project-card">
+      <span class="project-label">FEATURED TOOL</span>
+      <h2>Voidless Smith</h2>
+      <p>A modular weapon generator for 2D games. Create custom weapon sprites using interchangeable parts.</p>
+      <CTAButton href="/smith/" variant="ghost">Explore the tool →</CTAButton>
+    </article>
+  </section>
   {panels.map((panel) => {
     if (panel.type === 'features') {
       return (
