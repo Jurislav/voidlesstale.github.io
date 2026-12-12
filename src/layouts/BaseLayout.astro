@@ -4,8 +4,11 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import '../styles/global.css';
 
-interface Props { title: string; description?: string }
-const { title, description = 'Voidless Tale Studio official site and devlog.' } = Astro.props;
+interface Props { title: string; description?: string; type?: 'website' | 'article'; publishedTime?: string }
+const { title, description = 'Voidless Tale Studio official site and devlog.', type = 'website', publishedTime } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://www.voidlesstale.com');
+const organization = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Voidless Tale Studio', url: canonical.origin + '/', logo: new URL('/favicon.svg', canonical).href, sameAs: ['https://voidlesstale.itch.io/', 'https://www.tiktok.com/@voidlesstalegame'] };
+const structuredData = type === 'article' ? { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, datePublished: publishedTime, url: canonical.href, mainEntityOfPage: canonical.href, author: organization, publisher: organization } : Astro.url.pathname === '/' ? organization : null;
 const settings = await getEntry('settings', 'settings');
 const design = settings?.data.design;
 const themeVars = design
@@ -36,6 +39,17 @@ const themeVars = design
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Voidless Tale Studio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content={design?.page_bg_end ?? '#071219'} />
