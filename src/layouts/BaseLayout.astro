@@ -5,12 +5,15 @@ import SiteHeader from '../components/SiteHeader.astro';
 import '../styles/global.css';
 
 interface Props { title: string; description?: string }
-const { title, description = 'Voidless Tale official site and devlog.' } = Astro.props;
+const { title, description = 'Voidless Tale Studio official site and devlog.' } = Astro.props;
 const settings = await getEntry('settings', 'settings');
 const design = settings?.data.design;
 const themeVars = design
   ? [
       `--bg:${design.page_bg_end}`,
+      `--bg-start:${design.page_bg_start}`,
+      `--glow-left:${design.glow_left}`,
+      `--glow-right:${design.glow_right}`,
       `--bg-soft:${design.panel_bg}`,
       `--panel:${design.panel_bg}`,
       `--panel-2:${design.panel_strong_bg}`,
@@ -35,6 +38,7 @@ const themeVars = design
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content={design?.page_bg_end ?? '#071219'} />
     <title>{title}</title>
   </head>
   <body style={themeVars}>
