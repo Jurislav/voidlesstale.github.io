@@ -1,0 +1,108 @@
+<section id="analytics-consent" class="analytics-consent" aria-labelledby="analytics-consent-title" hidden>
+  <div class="analytics-consent-copy">
+    <h2 id="analytics-consent-title">Your privacy matters</h2>
+    <p>With your permission, Google Analytics helps us understand which games, tools and devlogs you enjoy. Analytics cookies are optional. Declining does not affect the website.</p>
+    <a href="/analytics-privacy/">Analytics and cookie information</a>
+  </div>
+  <div class="analytics-consent-actions">
+    <button type="button" class="cta-btn cta-btn--ghost" id="analytics-decline">Decline analytics</button>
+    <button type="button" class="cta-btn cta-btn--primary" id="analytics-accept">Accept analytics</button>
+  </div>
+</section>
+<style>
+  .analytics-consent[hidden] { display: none; }
+  .analytics-consent {
+    position: fixed; z-index: 100; bottom: 1rem; left: 50%; transform: translateX(-50%);
+    width: min(940px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto;
+    display: flex; align-items: center; gap: 1.5rem; justify-content: space-between;
+    padding: 1.25rem 1.5rem; background: #0e2029; color: #f3f7fa;
+    border: 1px solid #315561; border-top: 2px solid #14d9f3; border-radius: 12px;
+    box-shadow: 0 12px 48px rgba(0,0,0,.5);
+  }
+  .analytics-consent h2 { font-size: 1.15rem; margin: 0 0 .4rem; }
+  .analytics-consent p { font-size: .9rem; color: #b6c8d0; margin: 0 0 .5rem; }
+  .analytics-consent a { color: #14d9f3; font-size: .85rem; text-decoration: underline; }
+  .analytics-consent-actions { display: flex; flex-wrap: wrap; gap: .65rem; flex-shrink: 0; }
+  .analytics-consent button { font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; min-height: 44px; }
+  @media(max-width: 760px) {
+    .analytics-consent { flex-direction: column; align-items: stretch; gap: 1rem; padding: 1rem; }
+    .analytics-consent-actions button { flex: 1 1 135px; }
+  }
+</style>
+<script is:inline>
+  (() => {
+    const id = 'G-H0BMXB8QKZ';
+    const key = 'vt-analytics-consent-v1';
+    const maxAge = 180 * 24 * 60 * 60 * 1000;
+    const banner = document.getElementById('analytics-consent');
+    const accept = document.getElementById('analytics-accept');
+    const decline = document.getElementById('analytics-decline');
+    const preferences = document.querySelectorAll('[data-analytics-preferences]');
+    let loaded = false;
+    function readChoice() {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || 'null');
+        if (value && Date.now() - value.time < maxAge && ['accepted','declined'].includes(value.choice)) return value.choice;
+      } catch {}
+      return null;
+    }
+    function saveChoice(choice) {
+      try { localStorage.setItem(key, JSON.stringify({ choice, time: Date.now() })); } catch {}
+    }
+    function clearAnalyticsCookies() {
+      const names = document.cookie.split(';').map(c => c.trim().split('=')[0]).filter(n => n === '_ga' || n.startsWith('_ga_') || n === '_gid' || n.startsWith('_gat'));
+      for (const name of names) {
+        const expiry = name + '=; Max-Age=0; Path=/; SameSite=Lax';
+        document.cookie = expiry;
+        document.cookie = expiry + '; Domain=' + location.hostname;
+        document.cookie = expiry + '; Domain=voidlesstale.com';
+      }
+    }
+    const denied = { analytics_storage:'denied', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied' };
+    window['ga-disable-' + id] = true;
+    function startAnalytics() {
+      if (loaded) return;
+      loaded = true;
+      window['ga-disable-' + id] = false;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', denied);
+      window.gtag('consent', 'update', { ...denied, analytics_storage:'granted' });
+      window.gtag('js', new Date());
+      window.gtag('config', id, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        cookie_expires: 15552000,
+        cookie_update: false
+      });
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      document.head.appendChild(tag);
+    }
+    function stopAnalytics() {
+      window['ga-disable-' + id] = true;
+      clearAnalyticsCookies();
+      if (loaded) location.reload();
+    }
+    const choice = readChoice();
+    if (choice === 'accepted') startAnalytics();
+    else { clearAnalyticsCookies(); banner.hidden = choice === 'declined'; }
+    accept.addEventListener('click', () => {
+      saveChoice('accepted'); banner.hidden = true; startAnalytics();
+    });
+    decline.addEventListener('click', () => {
+      saveChoice('declined'); banner.hidden = true; stopAnalytics();
+    });
+    preferences.forEach(button => button.addEventListener('click', () => {
+      banner.hidden = false; decline.focus();
+    }));
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) {
+        const choice = readChoice();
+        if (choice !== 'accepted') { banner.hidden = choice === 'declined'; stopAnalytics(); }
+        else { banner.hidden = true; startAnalytics(); }
+      }
+    });
+  })();
+</script>
