@@ -234,3 +234,12 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline
   .smith-layout .feature-grid { grid-template-columns:1fr; }
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; scroll-behavior:auto !important; } }
+
+/* Studio social links and accessible page headings */
+.footer-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; }
+.footer-socials { display:flex; gap:1.2rem; flex-wrap:wrap; }
+.footer-socials a { color:var(--accent); }
+.footer-socials a:hover { text-decoration:underline; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.page-panel { background:var(--panel); border:1px solid var(--border); border-radius:var(--card-radius); padding:var(--panel-padding); }
+.eyebrow { color:var(--accent); text-transform:uppercase; font-weight:700; letter-spacing:.1em; font-size:.8rem; }
