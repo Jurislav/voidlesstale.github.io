@@ -5,7 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const posts = (await getCollection('devlog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
-<BaseLayout title="Devlog | Voidless Tale" description="Development updates for Voidless Tale.">
+<BaseLayout title="Indie Game Development Devlog | Voidless Tale Studio" description="Follow development of Voidless Tale, a dark fantasy 2D action RPG. Explore gameplay updates, pixel art, combat systems and indie game development.">
   <section class="panel">
     <p class="kicker">Development updates</p>
     <h1>Devlog</h1>
