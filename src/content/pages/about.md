@@ -15,10 +15,6 @@ That idea grew into a dark fantasy action RPG, a set of tools I use to build it,
 
 I use AI to help write and debug C# code in Godot, build tools for Voidless Smith, and generate artwork, storyboards and animation frames. I set the direction, review the results and decide what goes into the game.
 
-Take the opening scene. Void has just finished dessert and is walking out of a restaurant. In one animation test, he lifted his knees so high he looked like he was marching. I wanted him to look like a guy enjoying the last few minutes of his lunch break. So I asked for shorter steps, a quieter arm swing and boots that barely leave the pavement.
-
-The next version felt much closer. Then I noticed he looked like he'd walked out of a flowerpot. I'm still working on that entrance.
-
 ## What is Voidless Tale?
 
 Voidless Tale is a 2D side-scrolling pixel-art action RPG inspired by the exploration and progression of classic games such as MapleStory, the Seven Deadly Sins and Dante Alighieri's Divine Comedy.
