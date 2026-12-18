@@ -7,9 +7,17 @@ template: narrow
 draft: false
 ---
 
-**Voidless Tale Studio** is an independent game studio based in Latvia, focused on creating 2D games, pixel-art tools and original interactive experiences. What began as a passion for game development has grown into a studio built around creativity, experimentation and the freedom to make games with their own identity.
+I'm Juris, the developer behind **Voidless Tale Studio** in Latvia. I first had the idea for **Voidless Tale** almost 14 years ago. One thing I want players to feel is that even the smallest monster is worth a second look. What if it has an ability you'd love to use yourself?
 
-Our flagship project is **Voidless Tale**, a dark fantasy action RPG in development. We also create tools for fellow indie developers and pixel artists, including Voidless Smith.
+That idea grew into a dark fantasy action RPG, a set of tools I use to build it, and a light novel called *What the Oak Remembers*. [I'll be sharing the novel here for everyone to read.](/devlog/what-the-oak-remembers/)
+
+## How I use AI to make the game
+
+I use AI to help write and debug C# code in Godot, build tools for Voidless Smith, and generate artwork, storyboards and animation frames. I set the direction, review the results and decide what goes into the game.
+
+Take the opening scene. Void has just finished dessert and is walking out of a restaurant. In one animation test, he lifted his knees so high he looked like he was marching. I wanted him to look like a guy enjoying the last few minutes of his lunch break. So I asked for shorter steps, a quieter arm swing and boots that barely leave the pavement.
+
+The next version felt much closer. Then I noticed he looked like he'd walked out of a flowerpot. I'm still working on that entrance.
 
 ## What is Voidless Tale?
 
@@ -44,12 +52,6 @@ Voidless Smith is a modular 2D pixel-art weapon generator created to simplify th
 Originally created to support the development of Voidless Tale, the tool is also available to other creators who want to build their own pixel-art RPGs and game assets.
 
 [Explore Voidless Smith →](/smith/) · [Get Voidless Smith on itch.io](https://voidlesstale.itch.io/voidless-smith)
-
-## Our approach to indie game development
-
-We believe independent game development is about more than following trends. It is an opportunity to experiment, learn, create unusual mechanics and bring ideas to life. Our goal is to make games with meaningful player choices and develop practical tools that help other creators bring their own ideas into the world.
-
-As an independent studio, we share development progress, experiments and lessons learned along the way. We welcome players, developers and artists who are curious about how games are made.
 
 ## Follow Voidless Tale Studio
 
