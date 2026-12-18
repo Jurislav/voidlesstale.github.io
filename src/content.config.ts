@@ -156,7 +156,7 @@ const smithSidebar = defineCollection({
 const novel = defineCollection({
   loader: glob({ base: './src/content/novel', pattern: '**/*.md' }),
   schema: z.object({
-    chapter: z.number().int().nonnegative(),
+    chapter: z.number().int().positive(),
     title: z.string().trim().min(1),
     page: z.number().int().positive(),
     draft: z.boolean().default(false),

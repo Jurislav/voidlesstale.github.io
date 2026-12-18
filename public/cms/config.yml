@@ -250,7 +250,7 @@ collections:
     format: frontmatter
     summary: "Ch. {{chapter}} · {{title}} · Page {{page}}"
     fields:
-      - { label: Chapter number, name: chapter, widget: number, min: 0, value_type: int, hint: "Use 0 for the prologue." }
+      - { label: Chapter number, name: chapter, widget: number, min: 1, value_type: int, hint: "Chapter 1 is the prologue. Start the next chapter at 2." }
       - { label: Chapter title, name: title, widget: string, hint: "Use the same title on all pages in a chapter." }
       - { label: Page number, name: page, widget: number, min: 1, value_type: int, hint: "Start at 1 for each chapter." }
       - { label: Hide from reader, name: draft, widget: boolean, default: false, hint: "Saved text is public in GitHub even if hidden. Only save material ready for release." }
