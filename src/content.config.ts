@@ -153,4 +153,14 @@ const smithSidebar = defineCollection({
   }),
 });
 
-export const collections = { devlog, pages, settings, home, site, smithSidebar };
+const novel = defineCollection({
+  loader: glob({ base: './src/content/novel', pattern: '**/*.md' }),
+  schema: z.object({
+    chapter: z.number().int().nonnegative(),
+    title: z.string().trim().min(1),
+    page: z.number().int().positive(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { novel, devlog, pages, settings, home, site, smithSidebar };

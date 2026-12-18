@@ -9,6 +9,8 @@ navigation:
     page: voidless-tale
   - label: Voidless Smith
     href: /smith/
+  - label: Light Novel
+    href: /light-novel/
   - label: Devlog
     href: /devlog/
   - label: About

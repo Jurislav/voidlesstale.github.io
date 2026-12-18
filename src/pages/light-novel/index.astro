@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { readingOrder } from '../../novel';
+import '../../styles/novel.css';
+const pages = await readingOrder();
+const chapters = pages.filter((p,i) => p.chapter !== pages[i-1]?.chapter);
+---
+<BaseLayout title="Lost Soul — Voidless Tale Light Novel" description="Read Lost Soul, the Voidless Tale light novel, for free. Choose a chapter or start with the prologue, Fifteen Minutes.">
+  <article class="book panel">
+    <header class="book-cover">
+      <div class="eyebrow">Voidless Tale · Light Novel</div>
+      <h1>Lost Soul</h1>
+      <p>By Juris</p>
+      {pages.length > 0 && <a class="read" href={pages[0].href}>Start reading →</a>}
+    </header>
+    <h2>Chapters</h2>
+    {chapters.map(first => (
+      <section class="chapter">
+        <h3><a href={first.href}><span class="eyebrow">{first.label}</span>{first.title}</a></h3>
+        <div class="page-links">
+          {pages.filter(p => p.chapter === first.chapter).map(p => <a href={p.href}>Page {p.page}</a>)}
+        </div>
+      </section>
+    ))}
+    <p class="muted">I'll post new pages of <em>Lost Soul</em> here for everyone to read for free.</p>
+  </article>
+</BaseLayout>
