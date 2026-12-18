@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import PageSelector from '../../../components/PageSelector.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { readingOrder } from '../../../novel';
 import '../../../styles/novel.css';
@@ -20,9 +21,7 @@ const title = 'Lost Soul — ' + current.label + ' · ' + current.title + ' · P
   <article class="book panel">
     <nav class="book-nav" aria-label="Reader">
       <a href="/light-novel/">← Lost Soul · Chapters</a>
-      <div class="page-links">
-        {siblings.map(p => <a href={p.href} aria-label={'Page ' + p.page} aria-current={p.page === current.page ? 'page' : undefined}>{p.page}</a>)}
-      </div>
+      <PageSelector pages={siblings} current={current.page} />
     </nav>
     <header class="book-heading">
       <div class="eyebrow">{current.label} · Page {current.page}</div>

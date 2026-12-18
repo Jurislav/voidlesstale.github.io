@@ -11,11 +11,24 @@
 .chapter { border-top: 1px solid var(--border); padding: 1.3rem 0; }
 .chapter h3 { margin: 0; font-size: 1.55rem; }
 .chapter span { display: block; font-family: system-ui, sans-serif; margin-bottom: .4rem; }
-.page-links { display: flex; gap: .45rem; flex-wrap: wrap; }
+.novel-select {
+  color-scheme: dark;
+  color: var(--accent-2);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.novel-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.novel-select option { background: var(--panel-2); color: var(--text); }
 .book a { color: var(--accent-2); }
 .book a:hover { text-decoration: underline; text-underline-offset: .25em; }
-.page-links a, .book .read { display: inline-flex; min-height: 44px; min-width: 44px; justify-content: center; align-items: center; padding: .55rem .85rem; border: 1px solid var(--border); border-radius: 7px; }
-.book .read, .page-links a[aria-current] { color: var(--bg); background: var(--accent); font-weight: 700; }
+.book .read { display: inline-flex; min-height: 44px; min-width: 44px; justify-content: center; align-items: center; padding: .55rem .85rem; border: 1px solid var(--border); border-radius: 7px; }
+.book .read { color: var(--bg); background: var(--accent); font-weight: 700; }
 .book-text { color: var(--text); font-size: clamp(1.16rem, 2vw, 1.33rem); line-height: 1.8; }
 .book-text p { margin: 0 0 1.3em; color: inherit; }
 .book-text > p:first-child::first-letter { float: left; font-size: 3.55em; line-height: .9; margin: .08em .12em 0 0; color: var(--accent-2); }
