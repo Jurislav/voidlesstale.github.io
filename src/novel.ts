@@ -1,14 +1,14 @@
 import { getCollection } from 'astro:content';
 
 export async function readingOrder() {
-  const pages = await getCollection('novel', ({ data }) => !data.draft);
-  pages.sort((a,b) => a.data.chapter - b.data.chapter || a.data.page - b.data.page);
-  return pages.map((entry,i) => {
-    const { chapter, page, title } = entry.data;
-    const slug = 'chapter-' + chapter;
-    if (i && pages[i-1].data.chapter === chapter && pages[i-1].data.page === page)
-      throw new Error('Duplicate reading page ' + slug + '/' + page);
-    return { entry, chapter, page, title, slug, label: chapter === 1 ? 'Chapter 1 · Prologue' : 'Chapter ' + chapter,
-      href: '/light-novel/' + slug + '/' + page + '/' };
+  const chapters = await getCollection('novel', ({ data }) => !data.draft);
+  chapters.sort((a,b) => a.data.chapter - b.data.chapter);
+  return chapters.map((entry,i) => {
+    const { chapter, title } = entry.data;
+    const slug = chapter === 1 ? 'prologue' : 'chapter-' + chapter;
+    if (i && chapters[i-1].data.chapter === chapter)
+      throw new Error('Duplicate chapter ' + chapter);
+    return { entry, chapter, title, slug, label: chapter === 1 ? 'Prologue' : 'Chapter ' + chapter,
+      href: '/light-novel/' + slug + '/' };
   });
 }

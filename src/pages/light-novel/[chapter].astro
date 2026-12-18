@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import ChapterSelector from '../../components/ChapterSelector.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { readingOrder } from '../../novel';
+import '../../styles/novel.css';
+
+export async function getStaticPaths() {
+  const chapters = await readingOrder();
+  return chapters.map((p,i) => ({
+    params: { chapter: p.slug },
+    props: { current: p, prev: chapters[i-1], next: chapters[i+1],
+      siblings: chapters }
+  }));
+}
+const { current, prev, next, siblings } = Astro.props;
+const { Content } = await render(current.entry);
+const title = 'Lost Soul — ' + current.label + ' · ' + current.title;
+---
+<BaseLayout title={title} description={'Read ' + title + ' from the Voidless Tale light novel.'}>
+  <article class="book panel">
+    <nav class="book-nav" aria-label="Reader">
+      <a href="/light-novel/">← Lost Soul · Chapters</a>
+      <ChapterSelector chapters={siblings} current={current.chapter} />
+    </nav>
+    <header class="book-heading">
+      <div class="eyebrow">{current.label}</div>
+      <h1>{current.title}</h1>
+    </header>
+    <div class="book-text"><Content /></div>
+    {(prev || next) && <nav class="book-nav bottom" aria-label="Chapter navigation">
+      {prev ? <a rel="prev" href={prev.href}>{'← ' + prev.label}</a> : <a href="/light-novel/">← Chapters</a>}
+      {next ? <a class="read" rel="next" href={next.href}>{next.label + ' →'}</a> : <a class="read" href="/light-novel/">All chapters</a>}
+    </nav>}
+    {!prev && !next && <a class="read" href="/light-novel/">← Chapters</a>}
+  </article>
+</BaseLayout>

@@ -1,13 +1,13 @@
 ---
 interface Props {
-  pages: { page: number; href: string; label: string }[];
+  chapters: { chapter: number; title: string; href: string; label: string }[];
   current?: number;
 }
-const { pages, current } = Astro.props;
+const { chapters, current } = Astro.props;
 ---
-<select class="novel-select" aria-label={'Choose a page in ' + pages[0].label} autocomplete="off">
-  {current === undefined && <option value="" selected disabled>Choose page</option>}
-  {pages.map(p => <option value={p.href} selected={p.page === current}>Page {p.page}</option>)}
+<select class="novel-select" aria-label="Choose chapter" autocomplete="off">
+  {current === undefined && <option value="" selected disabled>Choose chapter</option>}
+  {chapters.map(p => <option value={p.href} selected={p.chapter === current}>{p.label} — {p.title}</option>)}
 </select>
 <script>
   for (const select of document.querySelectorAll<HTMLSelectElement>('.novel-select')) {

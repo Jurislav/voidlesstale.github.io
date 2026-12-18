@@ -12,6 +12,8 @@
 .chapter h3 { margin: 0; font-size: 1.55rem; }
 .chapter span { display: block; font-family: system-ui, sans-serif; margin-bottom: .4rem; }
 .novel-select {
+  min-width: 0;
+  max-width: 100%;
   color-scheme: dark;
   color: var(--accent-2);
   background: var(--panel-2);

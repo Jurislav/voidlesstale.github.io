@@ -158,7 +158,6 @@ const novel = defineCollection({
   schema: z.object({
     chapter: z.number().int().positive(),
     title: z.string().trim().min(1),
-    page: z.number().int().positive(),
     draft: z.boolean().default(false),
   }),
 });
