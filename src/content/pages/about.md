@@ -9,7 +9,7 @@ draft: false
 
 I'm Juris, the developer behind **Voidless Tale Studio** in Latvia. I first had the idea for **Voidless Tale** almost 14 years ago. One thing I want players to feel is that even the smallest monster is worth a second look. What if it has an ability you'd love to use yourself?
 
-That idea grew into a dark fantasy action RPG, a set of tools I use to build it, and a light novel called *What the Oak Remembers*. [I'll be sharing the novel here for everyone to read.](/devlog/what-the-oak-remembers/)
+That idea grew into a dark fantasy action RPG, a set of tools I use to build it, and a light novel called *Lost Soul*. [I'll be sharing the novel here for everyone to read.](/devlog/lost-soul/)
 
 ## How I use AI to make the game
 
