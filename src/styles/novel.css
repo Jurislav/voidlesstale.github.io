@@ -3,7 +3,8 @@
 .book-cover { background: radial-gradient(ellipse at center, #14d9f313, transparent 70%); }
 .book h1, .book h2, .book h3, .book-text { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; }
 .book h1 { margin: .6rem 0 0; }
-.book-cover h1 { font-size: clamp(3.6rem, 9vw, 6rem); }
+.book-cover h1 { font-size: clamp(2.25rem, 11vw, 6rem); line-height: 1.08; }
+.book .book-cover h2 { font-size: clamp(1.6rem, 6vw, 3rem); color: var(--accent-2); margin: .55rem 0 .85rem; }
 .book-cover p { margin: .35rem 0 1.65rem; color: var(--muted); }
 .book h2 { font-size: 1.75rem; }
 .chapter, .book-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }

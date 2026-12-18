@@ -5,12 +5,13 @@ import '../../styles/novel.css';
 const pages = await readingOrder();
 const chapters = pages.filter((p,i) => p.chapter !== pages[i-1]?.chapter);
 ---
-<BaseLayout title="Lost Soul — Voidless Tale Light Novel" description="Read Lost Soul, the Voidless Tale light novel, for free. Choose a chapter or start with the prologue, Fifteen Minutes.">
+<BaseLayout title="Voidless Tale — Lost Soul | Light Novel" description="Read Lost Soul, the Voidless Tale light novel, for free. Choose a chapter or start with the prologue, Fifteen Minutes.">
   <article class="book panel">
     <header class="book-cover">
-      <div class="eyebrow">Voidless Tale · Light Novel</div>
-      <h1>Lost Soul</h1>
-      <p>By Juris</p>
+      <div class="eyebrow">Light Novel</div>
+      <h1>Voidless Tale</h1>
+      <h2>Lost Soul</h2>
+      <p>By: YuriLavs</p>
       {pages.length > 0 && <a class="read" href={pages[0].href}>Start reading →</a>}
     </header>
     <h2>Chapters</h2>
